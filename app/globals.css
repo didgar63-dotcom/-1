@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Vazirmatn:wght@300;400;600;800&family=Cairo:wght@300;400;600;800&display=swap');
+
+:root {
+  --font-sans-en: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  --font-sans-fa: "Vazirmatn", "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  --font-sans-ar: "Cairo", "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+html[lang="fa"] body, html[lang="fa-IR"] body { font-family: var(--font-sans-fa); }
+html[lang="ar"] body, html[lang="ar-SA"] body { font-family: var(--font-sans-ar); }
+body { font-family: var(--font-sans-en); }
+
+/* Smooth gradients */
+.bg-brand-gradient {
+  background: linear-gradient(135deg, #3b82f6 0%, #9333ea 100%);
+}
+.text-gradient {
+  background: linear-gradient(135deg, #3b82f6, #9333ea);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.card {
+  @apply rounded-2xl shadow-xlsoft bg-white/70 backdrop-blur border border-white/40;
+}
+.btn {
+  @apply inline-flex items-center justify-center rounded-2xl px-5 py-3 font-semibold shadow-md transition hover:shadow-xlsoft;
+}
+.btn-primary { @apply bg-brand-600 text-white hover:bg-brand-700; }
+.btn-ghost { @apply bg-white/70 text-brand-700 hover:bg-white; }
+.badge { @apply inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm bg-white/70 border border-white/40; }
+input, textarea { @apply rounded-2xl border border-gray-200 bg-white/70 p-3 outline-none focus:ring-4 focus:ring-brand-100; }
